@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار تحصيلي إلكتروني – التربية الإسلامية – الحادي عشر – الوحدة الرابعة</title>
+<style>
+:root{--bg:#f3f0e8;--card:#fff;--ink:#1d2b2a;--mut:#5d6b69;--pri:#0f6b5c;--pri2:#0a4d42;--ok:#1b8a4b;--okb:#e2f4e9;--no:#c0392b;--nob:#fdeaea;--line:#d9d3c4;--gold:#b8892b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.85}
+.scr{display:none;max-width:900px;margin:0 auto;padding:16px}.scr.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+h1{font-size:1.5em;margin:.2em 0;color:var(--pri2)}h2{font-size:1.2em;margin:.3em 0;color:var(--pri2)}
+.hero{text-align:center;border-top:6px solid var(--pri)}.hero .sub{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:#f8f6ef;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:1.25em;color:var(--pri)}
+label{display:block;font-weight:bold;margin:8px 0 2px}
+input[type=text]{width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:normal;margin:10px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;background:var(--pri);color:#fff}
+button:hover{background:var(--pri2)}button.alt{background:#fff;color:var(--pri2);border:1px solid var(--pri)}button.alt:hover{background:#eef6f4}
+button:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.top .l1{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+#tm{font-weight:bold;font-variant-numeric:tabular-nums;color:var(--pri2)}#tm.low{color:var(--no)}
+.pb{height:10px;background:#e8e4d6;border-radius:6px;overflow:hidden;margin-top:6px}.pb i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.lessontag{font-size:.8em;color:var(--mut)}
+.qt{font-size:1.2em;margin:6px 0 14px;font-weight:bold}
+.opt{display:flex;gap:10px;width:100%;text-align:right;background:#fff;color:var(--ink);border:2px solid var(--line);margin:8px 0;padding:10px 14px;align-items:flex-start}
+.opt:hover{background:#f4faf8;border-color:var(--pri)}.opt b{min-width:1.6em;color:var(--pri2)}
+.opt.sel{border-color:var(--pri);background:#e8f4f1}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
+.opt.lock{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;margin-top:10px}.fb.ok{background:var(--okb);border:1px solid var(--ok)}.fb.no{background:var(--nob);border:1px solid var(--no)}.fb p{margin:4px 0}.fb small{color:var(--mut)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.pal button{padding:6px 0;background:#fff;color:var(--ink);border:2px solid var(--line)}.pal button.ans{background:#e8f4f1;border-color:var(--pri)}
+.pal button.cur{outline:3px solid var(--gold)}.pal button.ok{background:var(--okb);border-color:var(--ok)}.pal button.no{background:var(--nob);border-color:var(--no)}
+.nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.big{font-size:3em;font-weight:bold;color:var(--pri);line-height:1.2}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92em}th,td{border:1px solid #999;padding:4px 6px;text-align:center}th{background:#e9efe9}td.r{text-align:right}
+.bar{height:12px;background:#e8e4d6;border-radius:6px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--pri)}.bar i.w{background:var(--no)}
+.rv{border-right:5px solid var(--line);padding:6px 12px;margin:10px 0;background:#fcfbf7;border-radius:6px}.rv.ok{border-color:var(--ok)}.rv.no{border-color:var(--no)}
+ul.t{margin:4px 0;padding-right:22px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.modal.on{display:flex}
+.modal .card{max-width:420px;text-align:center}
+.pg{background:#fff;max-width:210mm;margin:12px auto;padding:14mm;border:1px solid var(--line);font-size:14pt}
+.pg h1,.pg h2{color:#000}.cover{text-align:center}.cover h1{font-size:22pt;margin:10mm 0 4mm}.ln{display:inline-block;border-bottom:1px dotted #000;min-width:55mm}
+.q{break-inside:avoid;page-break-inside:avoid;margin:0 0 5mm}.q .po div{margin:0 8mm 0 0}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:3mm 12mm}.sheet div{border-bottom:1px solid #bbb;padding:1mm 0;white-space:nowrap}
+.sec-key{display:none}body.showkey .sec-key,body[data-pm=key] .sec-key,body[data-pm=all] .sec-key{display:block}
+body[data-pm=student] .sec-key{display:none!important}body[data-pm=key] .sec-student{display:none!important}
+@media(max-width:560px){body{font-size:16px}.pg{padding:8mm;font-size:12pt}}
+@page{size:A4;margin:15mm}
+@media print{
+ body{background:#fff;font-size:12.5pt;line-height:1.7;color:#000}
+ .noprint,.scr:not(.on),.modal{display:none!important}
+ .scr{max-width:none;padding:0}.card{box-shadow:none;border:1px solid #999;break-inside:avoid}
+ .pg{border:0;margin:0;padding:0;max-width:none;font-size:12.5pt;page-break-after:always;break-after:page}.pg:last-child,.pg.nb{page-break-after:auto;break-after:auto}
+ .rv,tr{break-inside:avoid}.pg td,.pg th{padding:2px 5px}
+}
+</style>
+</head>
+<body>
+
+<section id="start" class="scr on">
+ <div class="card hero">
+  <div class="sub">اختبار تحصيلي إلكتروني – على نمط اختبارات وزارة التربية والتعليم الأردنية</div>
+   <div class="sub" style="font-size:1.55em;font-weight:800;color:var(--pri2);margin:10px 0 14px"><b>إعداد المعلم:</b> الأستاذ عليان سريوي</div>
+  <h1>الوحدة الرابعة: «لِتَسْكُنُوا إِلَيْهَا»</h1>
+  <div class="sub"><b>المادة:</b> التربية الإسلامية &nbsp;|&nbsp; <b>الصف:</b> الحادي عشر – المسار الأكاديمي &nbsp;|&nbsp; <b>الفصل الدراسي الأول – طبعة 2026</b></div>
+  <div class="grid">
+   <div class="stat"><b>30 دقيقة</b>الزمن</div><div class="stat"><b>20 سؤالًا</b>اختيار من متعدد</div><div class="stat"><b>20 علامة</b>العلامة الكلية</div><div class="stat"><b>7 دروس</b>تغطية الوحدة</div>
+  </div>
+  <div style="max-width:480px;margin:auto;text-align:right">
+   <label for="nm">اسم الطالب</label><input type="text" id="nm" placeholder="اكتب اسمك الكامل">
+   <label for="cl">الشعبة</label><input type="text" id="cl" placeholder="مثال: أ">
+  </div>
+  <div class="row"><button id="go">ابدأ الاختبار</button></div>
+ </div>
+ <div class="card"><h2>تعليمات</h2><ul class="t"><li>لكل سؤال أربعة بدائل، واحد منها فقط صحيح، وعلامته واحدة.</li><li>يمكنك التنقل بين الأسئلة والعودة إليها، وتغيير إجابتك قبل التسليم.</li><li>لن تظهر صحة الإجابة أو خطؤها أثناء الاختبار، وستظهر النتيجة والتصحيح بعد تسليم الاختبار فقط.</li><li>عند انتهاء الزمن يُسلَّم الاختبار تلقائيًا.</li></ul></div>
+</section>
+
+<section id="quiz" class="scr">
+ <div class="top">
+  <div class="l1"><b id="qn"></b><span id="sc"></span><span>⏱ <span id="tm">30:00</span></span></div>
+  <div class="pb"><i id="bar"></i></div><small id="pt"></small>
+ </div>
+ <div class="card"><div class="lessontag" id="lt"></div><div class="qt" id="qtx"></div><div id="opts"></div><div id="fb"></div>
+  <div class="nav"><button class="alt" id="pv">→ السابق</button><button class="alt" id="nx">التالي ←</button></div>
+ </div>
+ <div class="card"><b>خريطة الأسئلة</b><div class="pal" id="pal" style="margin-top:8px"></div><div class="row"><button id="fin">إنهاء الاختبار وتسليمه</button></div></div>
+</section>
+
+<section id="result" class="scr">
+ <div class="card hero"><h1>نتيجة الاختبار</h1><div id="who"></div><div class="big" id="rs"></div><div id="rp"></div><h2 id="rg"></h2>
+  <div class="grid" id="rc"></div>
+  <div class="row noprint"><button id="rr">إعادة الاختبار</button><button class="alt" id="rpn">طباعة النتيجة</button></div>
+ </div>
+ <div class="card"><h2>ملخص الأداء</h2><div id="sum"></div></div>
+ <div class="card"><h2>المراجعة التفصيلية</h2><div id="rev"></div></div>
+</section>
+
+
+<div class="modal" id="md"><div class="card"><p id="mt"></p><div class="row"><button id="my">تسليم الآن</button><button class="alt" id="mn">متابعة الاختبار</button></div></div></div>
+
+<script>
+"use strict";
+const L=["سورة الروم، الآيات الكريمة (21–24)","مكانة السنة النبوية الشريفة في التشريع الإسلامي","مراعاة الأعراف في الشريعة الإسلامية","حقوق الزوجين في الإسلام","تنظيم النسل وتحديده","الأمن الغذائي في الإسلام","الإسلام والوحدة الوطنية"];
+const LP=["112–116","117–123","124–129","130–135","136–140","141–145","146–151"];
+const LV={k:"المعرفة والفهم",a:"التطبيق",n:"التحليل والاستنتاج",p:"التفكير في المواقف وحل المشكلات"};
+const LVW={k:20,a:30,n:30,p:20};
+const AR=["أ","ب","ج","د"];
+/* [درس، مستوى، موضع الإجابة الصحيحة (0=أ…3=د)، السؤال، الإجابة الصحيحة، [المشتتات الثلاثة]، التفسير، الصفحة] */
+const R=[
+[0,"k",2,"المقصود بقوله تعالى: ﴿لِّتَسْكُنُوا إِلَيْهَا﴾ في الآية (21) من سورة الروم:","لتأنسوا بها وتجدوا السكينة معها",["لتقيموا معها في مسكن واحد دائم","لتعتمدوا عليها في تدبير شؤون الرزق","لتتملكوها وتتصرفوا فيها كما تشاؤون"],"معنى (لتسكنوا إليها): لتأنسوا بها، والحكمة من جعل الزوجين من أصل واحد تحقيق السكينة.",114],
+[0,"n",0,"تأمّل طالب قوله تعالى: ﴿وَمِنْ آيَاتِهِ خَلْقُ السَّمَاوَاتِ وَالْأَرْضِ وَاخْتِلَافُ أَلْسِنَتِكُمْ وَأَلْوَانِكُمْ ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّلْعَالِمِينَ﴾. أي الآتي يوضح دلالة خاتمة الآية الكريمة؟","أن في خلق السماوات والأرض واختلاف الألوان واللغات عبرة لكل ذي علم وبصيرة",["أن التوجيهات الواردة في الآية الكريمة لا يعقلها إلا من يسمع ويتدبر","أن التفكر في الحكمة من الزواج واجب على كل إنسان في كل زمان","أن الشواهد السابقة في الآية يفهمها أصحاب العقول السليمة وحدهم"],"ختمت الآية (22) بـ﴿لِّلْعَالِمِينَ﴾ لبيان أن في ذلك عبرة لكل ذي علم وبصيرة؛ أما البدائل الأخرى فتتعلق بخواتيم الآيات (21) و(23) و(24).",114],
+[0,"p",3,"قال تعالى: ﴿وَمِنْ آيَاتِهِ مَنَامُكُم بِاللَّيْلِ وَالنَّهَارِ وَابْتِغَاؤُكُم مِّن فَضْلِهِ﴾. موظف يسهر معظم الليل دون حاجة، فيستيقظ مرهقًا ويقصّر في عمله. أي التحليلات الآتية أدق في ضوء الآية وما ورد في الدرس؟","فرّط في نعمة النوم التي تحصل بها الراحة، فضعفت قدرته على السعي في طلب الرزق",["سهره عبادة تقرّبه من الله تعالى، فلا يتعارض مع توجيه الآية ولا يضرّ بسعيه","الآية تدعو إلى السعي في طلب الرزق فقط، ولا تعدّ النوم نعمة تستوجب الشكر والحفظ","يعوّض نقص نومه بكثرة العمل والجد، فلا أثر لقلة النوم في سعيه ولا في صحته"],"النوم من آيات الله ونعمه، به تحصل الراحة ويذهب التعب، وقلته تضعف الصحة والكفاءة، والآية تدعو كذلك إلى السعي في طلب الرزق.",115],
+[1,"k",1,"المقصود بـ(حُجِّيَّة السنة النبوية الشريفة) أنها:","دليل شرعي على الأحكام الشرعية التي يجب العمل بها",["مصدر مساعد لا يُرجع إليه إلا عند غياب الإجماع والقياس","مصدر يجوز تركه بدعوى الاكتفاء بالقرآن الكريم وحده","بيان لما جاء في القرآن الكريم دون أن تنشئ حكمًا جديدًا"],"حجية السنة تعني أنها دليل شرعي على الأحكام التي يجب العمل بها، ولا يجوز تركها بدعوى الاكتفاء بالقرآن الكريم.",118],
+[1,"n",2,"أي النصوص الآتية يمثل دور السنة النبوية الشريفة في إضافة حكم جديد لم يرد في القرآن الكريم؟","قوله صلى الله عليه وسلم: «لا يُجمع بين المرأة وعمتها، ولا بين المرأة وخالتها»",["قوله صلى الله عليه وسلم: «صلّوا كما رأيتموني أصلّي»","قوله صلى الله عليه وسلم: «إن دماءكم وأموالكم وأعراضكم عليكم حرام»","قوله صلى الله عليه وسلم: «الثلث، والثلث كثير»"],"تحريم الجمع بين المرأة وعمتها أو خالتها حكم أضافته السنة؛ أما «صلّوا…» و«الثلث…» فتفسير وبيان، و«إن دماءكم…» تأكيد لما في القرآن.",120],
+[1,"a",0,"تعلّم شاب حديثًا نبويًا شريفًا وفهم معناه، ثم أخذ يعلّمه لأصدقائه ويبلّغهم إياه. أي واجب من واجبات المسلم تجاه السنة النبوية يحققه بصورة أوضح؟","تعلّمها وتعليمها",["بذل الجهود لحفظها من الضياع","ردّ الشبهات والدفاع عنها","التمسك بها والرجوع إليها مصدرًا تشريعيًا"],"من واجباتنا تجاه السنة تعلّمها وتعليمها، وقد دعا النبي صلى الله عليه وسلم لمن سمع مقالته فوعاها فبلّغها.",121],
+[2,"n",3,"عقدت قريش قبل الإسلام حلف الفضول للتعاهد على نصرة المظلوم، وقال عنه النبي صلى الله عليه وسلم: «لقد شهدت مع عمومتي حلفًا في دار عبد الله بن جدعان، ولو دُعيت به في الإسلام لأجبت». رضي النبي صلى الله عليه وسلم عن هذا الحلف؛ لأنه:","يتفق مع تعاليم الإسلام في التعاون على إقامة العدل ونصرة المظلوم",["عُقد في دار رجل من سادة قريش المعروفين","كان من عادات العرب القديمة، والإسلام يقرّ كل ما كان قبله","عُقد بعد البعثة لحماية المسلمين في مكة من أذى قريش"],"رضي به النبي صلى الله عليه وسلم لاتفاقه مع تعاليم الإسلام في التعاون على إقامة العدل ونصرة المظلوم؛ فالعرف يُقبل ما دام لا يعارض الشريعة.",127],
+[2,"a",1,"تعارف الناس في إحدى البلدات على أن يقتل أهل المقتول رجلًا من أقارب القاتل إذا لم يظفروا بالقاتل نفسه. الحكم الصحيح على هذا العرف وفق ضوابط العمل بالعرف:","لا يُعمل به؛ لمخالفته النص الشرعي في قوله تعالى: ﴿وَلَا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ﴾",["يُعمل به لأنه شائع بين أهل البلدة ومعتاد في حياتهم","يُعمل به إذا لم يعترض عليه أهل القاتل","يُعمل به ما دام لا يوجد عرف آخر مخالف له في البلدة"],"من ضوابط العرف ألا يخالف نصًّا شرعيًا؛ والثأر من غير القاتل يخالف قوله تعالى ﴿وَلَا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ﴾ فهو عرف فاسد.",126],
+[2,"p",0,"استأجر رجل شقة سكنية ولم يذكر عقد الإيجار من يتحمل تكاليف الإصلاح. وبعد مدة انكسر صنبور الماء في المطبخ، وحدث تسرّب في المياه إلى الشقة المجاورة أدى إلى انهدام الجدار بين الشقتين دون تسبّب من المستأجر. بحسب العرف المذكور في الدرس:","على المستأجر إصلاح الصنبور، وعلى صاحب العقار إصلاح الجدار والتسرّب",["على المستأجر إصلاح الأمرين معًا؛ لأنه المنتفع بالشقة","على صاحب العقار إصلاح الأمرين معًا؛ لأنه مالك الشقة","على صاحب العقار إصلاح الصنبور، وعلى المستأجر إصلاح الجدار والتسرّب"],"العرف في الصيانة: الأضرار البسيطة (كالصنبور) على المستأجر، والكبيرة التي لم يتسبب بها (كالتسرّب وانهدام الجدار) على صاحب العقار، دون حاجة إلى شرط مسبق.",128],
+[3,"a",3,"طلب زوج من زوجته أن تشارك في عمل فيه معصية لله تعالى، محتجًّا بأن طاعته واجبة عليها. الموقف الصحيح للزوجة:","لا تطيعه فيه؛ فالطاعة بالمعروف، و«لا طاعة لمخلوق في معصية الله»",["تطيعه فيه؛ لأن طاعة الزوج مقدَّمة على كل أمر","تطيعه فيه ما دام قد أنفق عليها وأدّى مهرها","تطيعه فيه إذا كرّر الطلب وأصرّ عليه"],"طاعة الزوجة لزوجها تكون بالمعروف فيما يرضي الله تعالى، وقد قال صلى الله عليه وسلم: «لا طاعة لمخلوق في معصية الله».",133],
+[3,"n",1,"اعتاد رجل أن يحدّث أصدقاءه المقرّبين ببعض ما يجري بينه وبين زوجته من أمور خاصة. أي الأحكام الآتية صحيح مع تعليله؟","لا يجوز؛ لأنه يؤدي إلى نشوء الخلافات وعدم الطمأنينة ونفور أحد الزوجين من الآخر",["يجوز إذا كان المطّلعون من أقرب الناس إليه؛ لأنهم موضع ثقة","يجوز؛ لأن الأمور الزوجية لا تدخل في دائرة الخصوصية","لا يجوز؛ لأن الزوجة وحدها هي المطالَبة بحفظ أسرار الحياة الزوجية"],"لا يجوز لأحد الزوجين أن يُطلع أحدًا على حياتهما الزوجية ولو كان أقرب الناس إليهما؛ لما يؤدي إليه من خلافات وعدم طمأنينة ونفور، وقد حذّر النبي صلى الله عليه وسلم من نشر الأسرار الزوجية.",131],
+[3,"n",2,"أي العبارات الآتية صحيحة فيما يتعلق بحقوق الزوجة على زوجها؟","المهر حق للزوجة تتصرف فيه كيف تشاء، ولا يؤخذ منه شيء إلا بطيب نفس منها",["تسقط نفقة الزوجة عن زوجها إذا كانت غنية","حدّد الإسلام للمهر حدًّا أعلى لا يجوز تجاوزه تيسيرًا على الشباب","تُقدَّر النفقة بحسب حال الزوجة وغناها لا بحسب حال الزوج"],"المهر حق للزوجة لا يؤخذ منه شيء إلا بطيب نفس منها، ولم يجعل الإسلام له حدًّا أعلى أو أدنى؛ والنفقة واجبة ولو كانت الزوجة غنية، وتُقدَّر بحسب حال الزوج عسرًا ويسرًا.",132],
+[4,"k",3,"تنظيم النسل هو:","اتخاذ وسيلة مشروعة لإيجاد مدد زمنية متباعدة بين مرات الحمل",["اتخاذ إجراءات تمنع الحمل بصفة دائمة","تعمّد إسقاط الحمل في غير موعده الطبيعي بأي وسيلة","العزل وحده؛ لأنه الوسيلة الوحيدة التي أقرّها النبي صلى الله عليه وسلم"],"تنظيم النسل: اتخاذ وسيلة مشروعة لإيجاد مدد زمنية متباعدة بين مرات الحمل؛ أما منع الحمل الدائم فتحديد للنسل، وتعمّد إسقاطه إجهاض، والعزل إحدى وسائل التنظيم وليس الوحيدة.",137],
+[4,"a",1,"أنجبت زوجة بعمليات قيصرية متتالية، وأخبرها الطبيب الثقة أن تتابع الحمل يهدد حياتها، فاتفقت مع زوجها على استخدام وسيلة مشروعة مأمونة الضرر لتأخير الحمل مدة مناسبة. حكم ما فعله الزوجان:","مباح؛ لما فيه من حفظ الصحة الإنجابية للأم ودفع الضرر عنها",["حرام؛ لأنه يعارض الدعوة إلى تكثير النسل","مكروه؛ لأن الأصل في الزواج الإكثار من الإنجاب","مندوب؛ لأن النبي صلى الله عليه وسلم حثّ الأزواج على العزل"],"تنظيم النسل مباح عند توافر أسبابه، ومنها الحفاظ على الصحة الإنجابية للأم ودفع الضرر عنها والخشية على حياتها من تتابع الحمل، ويتم بموافقة الزوجين.",137],
+[4,"p",2,"زوجان في صحة جيدة، خافا من ضيق الرزق وكثرة النفقات، فقرّرا أن تُجري الزوجة عملية استئصال الرحم لمنع الحمل نهائيًا. أي النصوص الآتية يعالج مباشرة الدافع الذي بُني عليه قرارهما؟","قوله تعالى: ﴿نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ﴾",["قوله تعالى: ﴿يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ﴾","قوله صلى الله عليه وسلم: «لا ضرر ولا ضرار»","قوله صلى الله عليه وسلم: «تزوّجوا الودود الولود فإني مكاثر بكم الأمم»"],"هذا تحديد محرَّم للنسل بلا ضرورة، والخوف من ضيق الرزق لا يبرره؛ فقد تكفّل الله تعالى برزق الأبناء والآباء ﴿نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ﴾.",138],
+[5,"a",0,"اشترى تاجر كميات كبيرة من سلعة غذائية أساسية لا بديل لها في السوق، وحبسها عن البيع وقت اشتدت حاجة الناس إليها لينتظر ارتفاع سعرها. حكم فعله مع بيان سببه:","محرّم؛ لأنه احتكار، وقد قال النبي صلى الله عليه وسلم: «لا يحتكر إلا خاطئ»",["محرّم؛ لأنه غشّ في الطعام، وقد قال النبي صلى الله عليه وسلم: «من غشّ فليس مني»","مباح؛ لأن التاجر حرّ في التصرف في ماله وسلعه","مباح؛ ما دام قد اشترى السلعة بماله الخاص وبسعر عادل"],"الاحتكار: حبس السلع التي تشتد حاجة الناس إليها وعدم بيعها بهدف رفع سعرها، وهو محرّم لقوله صلى الله عليه وسلم: «لا يحتكر إلا خاطئ»؛ أما الغش فإخفاء عيب الطعام.",144],
+[5,"n",1,"أعدّت أسرة في حفل زفاف كميات من الطعام تزيد كثيرًا على حاجة المدعوين، ثم أُلقي الفائض في النفايات. أي التشريعات الإسلامية الآتية لتحقيق الأمن الغذائي يخالفه هذا السلوك مباشرة؟","الدعوة إلى الاعتدال في الطعام والشراب والنهي عن الإسراف والتبذير",["العناية بالزراعة واستصلاح الأراضي","العناية بالثروة الحيوانية","تحريم الغش في الأسواق"],"الإسراف في إعداد الطعام يخالف الدعوة إلى الاعتدال والنهي عن الإسراف والتبذير، قال تعالى: ﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾.",143],
+[6,"k",2,"الوحدة الوطنية هي:","تماسك أبناء الوطن وتحابّهم وانتماؤهم إلى بلدهم والدفاع عنه، دون النظر إلى اختلافاتهم العرقية والدينية والثقافية",["اتفاق أبناء الوطن على دين واحد ولغة واحدة وثقافة واحدة في كل شأن","خضوع أبناء الوطن لسلطة سياسية واحدة بصرف النظر عن انتمائهم وولائهم","تنازل كل فئة من أبناء الوطن عن دينها وثقافتها لتذوب في هوية واحدة"],"الوحدة الوطنية: تماسك أبناء الوطن وتحابّهم وانتماؤهم إلى بلدهم والتفاني في خدمته والدفاع عنه دون النظر إلى الاختلافات العرقية والدينية والثقافية.",147],
+[6,"a",0,"في أثناء شجار بين شابين في الحي، نادى أحدهما قومه مستنصرًا بعصبيته العرقية ضد خصمه. أي النصوص الآتية جاء ليحذّر من هذا السلوك بصورة مباشرة؟","قوله صلى الله عليه وسلم: «دعوها فإنها منتنة»",["قوله صلى الله عليه وسلم: «الناس بنو آدم، وآدم خُلق من تراب»","قوله تعالى: ﴿إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ﴾","قوله صلى الله عليه وسلم: «مثل المؤمنين في توادّهم وتراحمهم وتعاطفهم مثل الجسد»"],"قوله صلى الله عليه وسلم «دعوها فإنها منتنة» تحذير مباشر من التعصب والعنصرية؛ أما البقية فتؤسس للأخوة الإنسانية والإيمانية والتكافل.",148],
+[6,"p",3,"في أحد الأحياء الذي يضم أسرًا مسلمة وأخرى مسيحية، أتت سيول على بيوت عدد من الأسر، فتنادى شباب الحي لجمع التبرعات وقدّموا العون لكل محتاج منهم دون تمييز. أي توجيه من توجيهات الإسلام لتحقيق الوحدة الوطنية يجسّده تصرفهم بصورة أوضح؟","السعي لتحقيق التكافل بين أفراد المجتمع",["تأكيد مبدأ الأخوة الإنسانية","المساواة بين أفراد المجتمع في الحقوق والواجبات","محاربة التعصب والعنصرية"],"التكافل الاجتماعي: تقديم العون لكل محتاج للوصول بالمجتمع إلى حياة كريمة، وهو ما يجسّده حديث «مثل المؤمنين في توادّهم وتراحمهم…».",148]
+];
+const Q=R.map(([l,lv,a,q,c,d,e,p])=>{let k=0;const o=[0,1,2,3].map(i=>i===a?c:d[k++]);return{l,lv,a,q,o,e,p}});
+const N=Q.length,TOTAL=30*60,$=id=>document.getElementById(id);
+let S=null,timer=null;
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
+function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function fin(){return S.ans}
+function start(){
+ S={cur:0,ans:Array(N).fill(null),first:Array(N).fill(null),inst:false,left:TOTAL,done:false,name:$("nm").value.trim(),cls:$("cl").value.trim()};
+ clearInterval(timer);timer=setInterval(()=>{S.left--;paintTime();if(S.left<=0)finish(true)},1000);
+ show("quiz");render();paintTime();
+}
+function paintTime(){const t=$("tm");t.textContent=fmt(Math.max(0,S.left));t.classList.toggle("low",S.left<=300)}
+function choose(i){
+ if(S.done)return;
+ if(S.first[S.cur]===null)S.first[S.cur]=i;
+ S.ans[S.cur]=i;render();
+}
+function render(){
+ const q=Q[S.cur],sel=S.ans[S.cur],fb=S.inst&&sel!==null,n=S.ans.filter(x=>x!==null).length;
+ $("qn").textContent="السؤال "+(S.cur+1)+" من "+N;
+ $("sc").textContent=S.inst?"العلامة المحتسبة: "+S.first.filter((x,i)=>x===Q[i].a).length+" / "+N:"";
+ $("bar").style.width=(n/N*100)+"%";$("pt").textContent="تم الإجابة عن "+n+" من "+N+" ("+Math.round(n/N*100)+"%)";
+ $("lt").textContent="الدرس: "+L[q.l];$("qtx").textContent=(S.cur+1)+". "+q.q;
+ const o=$("opts");o.innerHTML="";
+ q.o.forEach((t,i)=>{
+  const b=mk("button","opt");b.append(mk("b",0,AR[i]+")"),mk("span",0,t));
+  if(fb){if(i===q.a)b.classList.add("ok");else if(i===sel)b.classList.add("no");b.classList.add("lock")}
+  else if(i===sel)b.classList.add("sel");
+  b.onclick=()=>choose(i);o.append(b)});
+ const f=$("fb");f.innerHTML="";
+ if(fb){
+  const good=sel===q.a,d=mk("div","fb "+(good?"ok":"no"));
+  d.append(mk("p",0,good?"✓ إجابة صحيحة":"✗ إجابة خاطئة"));
+  if(!good)d.append(mk("p",0,"الإجابة الصحيحة: ("+AR[q.a]+") "+q.o[q.a]));
+  d.append(mk("p",0,"التفسير: "+q.e),mk("small",0,"المرجع: كتاب الطالب، ص"+q.p));
+  if(S.first[S.cur]!==sel)d.append(mk("p",0,"ملاحظة: العلامة محتسبة على إجابتك الأولى ولا تتغير بتغيير الإجابة."));
+  f.append(d)}
+ $("pv").disabled=S.cur===0;$("nx").disabled=S.cur===N-1;
+ const p=$("pal");p.innerHTML="";
+ Q.forEach((qq,i)=>{const b=mk("button",0,i+1);
+  if(S.ans[i]!==null){b.classList.add("ans");if(S.inst)b.classList.add(S.ans[i]===qq.a?"ok":"no")}
+  if(i===S.cur)b.classList.add("cur");b.onclick=()=>{S.cur=i;render()};p.append(b)});
+}
+function go(d){const n=S.cur+d;if(n>=0&&n<N){S.cur=n;render();scrollTo(0,0)}}
+function modal(msg,yes){$("mt").textContent=msg;$("md").classList.add("on");$("my").onclick=()=>{$("md").classList.remove("on");yes()};$("mn").onclick=()=>$("md").classList.remove("on")}
+function finish(force){
+ if(!S||S.done)return;
+ const u=S.ans.filter(x=>x===null).length;
+ if(!force&&u>0)return modal("لم تُجب عن "+u+" "+(u===1?"سؤال":"أسئلة")+". هل تريد تسليم الاختبار الآن؟",()=>finish(true));
+ if(!force)return modal("هل تريد تسليم الاختبار الآن؟",()=>finish(true));
+ S.done=true;clearInterval(timer);$("md").classList.remove("on");result();
+}
+function grade(s){return s>=18?"ممتاز":s>=16?"جيد جدًا":s>=14?"جيد":s>=12?"مقبول":"يحتاج إلى مراجعة"}
+function result(){
+ const F=fin(),ok=F.map((x,i)=>x===Q[i].a),sc=ok.filter(Boolean).length,sk=F.filter(x=>x===null).length,wr=N-sc-sk;
+ $("who").textContent=[S.name&&"الطالب: "+S.name,S.cls&&"الشعبة: "+S.cls,"التاريخ: "+new Date().toLocaleDateString("ar-JO"),"الزمن المستغرق: "+fmt(TOTAL-Math.max(0,S.left))].filter(Boolean).join("  |  ");
+ $("rs").textContent=sc+" / "+N;$("rp").textContent="النسبة المئوية: "+(sc/N*100).toFixed(0)+"%";$("rg").textContent="التقدير: "+grade(sc);
+ const rc=$("rc");rc.innerHTML="";
+ [["عدد الإجابات الصحيحة",sc],["عدد الإجابات الخاطئة",wr],["أسئلة بلا إجابة",sk]].forEach(([a,b])=>{const d=mk("div","stat");d.append(mk("b",0,b),a);rc.append(d)});
+ const sm=$("sum");sm.innerHTML="";
+ const tb=mk("table");tb.innerHTML="<tr><th>الدرس</th><th>الصحيح</th><th>النسبة</th><th>مستوى الإتقان</th></tr>";
+ const st=[],wk=[];
+ L.forEach((nm,l)=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i].l===l),c=ix.filter(i=>ok[i]).length,r=c/ix.length;(r>=0.66?st:wk).push(nm+" ("+c+"/"+ix.length+")");
+  const tr=mk("tr"),a=mk("td","r",nm),b=mk("td",0,c+" / "+ix.length),p=mk("td",0,Math.round(r*100)+"%"),m=mk("td"),bar=mk("div","bar"),i2=mk("i",r>=0.66?"":"w");i2.style.width=Math.round(r*100)+"%";bar.append(i2);m.append(bar);tr.append(a,b,p,m);tb.append(tr)});
+ sm.append(tb);
+ const lv=mk("table");lv.innerHTML="<tr><th>مستوى التفكير</th><th>الصحيح</th><th>النسبة</th></tr>";
+ Object.keys(LV).forEach(k=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i].lv===k),c=ix.filter(i=>ok[i]).length;lv.innerHTML+="<tr><td class='r'>"+LV[k]+"</td><td>"+c+" / "+ix.length+"</td><td>"+Math.round(c/ix.length*100)+"%</td></tr>"});
+ sm.append(lv);
+ const g=(t,a,e)=>{const h=mk("p",0);h.append(mk("b",0,t));sm.append(h);const u=mk("ul","t");(a.length?a:[e]).forEach(x=>u.append(mk("li",0,x)));sm.append(u)};
+ g("نقاط القوة (دروس أجبت عن ثلثيها أو أكثر بصورة صحيحة):",st,"لا توجد دروس بلغت هذا المستوى بعد؛ راجع الوحدة وأعد المحاولة.");
+ g("الجوانب التي تحتاج إلى مراجعة:",wk,"لا توجد جوانب ضعف ظاهرة، أحسنت!");
+ const rv=$("rev");rv.innerHTML="";
+ Q.forEach((q,i)=>{const d=mk("div","rv "+(F[i]===null?"":ok[i]?"ok":"no"));
+  d.append(mk("b",0,(i+1)+". "+q.q));
+  d.append(mk("div",0,"إجابتك: "+(F[i]===null?"لم تُجب":"("+AR[F[i]]+") "+q.o[F[i]])+(F[i]===null?"":ok[i]?"  ✓":"  ✗")));
+  if(!ok[i])d.append(mk("div",0,"الإجابة الصحيحة: ("+AR[q.a]+") "+q.o[q.a]));
+  d.append(mk("div",0,"التفسير: "+q.e+" [ص"+q.p+"]"));rv.append(d)});
+ show("result");
+}
+function pm(m){document.body.dataset.pm=m;window.print();clr()}
+function clr(){delete document.body.dataset.pm}
+addEventListener("afterprint",clr);
+function spec(){
+ let h="<table><tr><th rowspan=2>الدرس</th><th rowspan=2>الصفحات</th>"+Object.values(LV).map(v=>"<th>"+v+"</th>").join("")+"<th rowspan=2>المجموع</th><th rowspan=2>الوزن</th></tr><tr>"+Object.keys(LV).map(k=>"<th>"+LVW[k]+"%</th>").join("")+"</tr>";
+ L.forEach((nm,l)=>{let t=0;h+="<tr><td class='r'>"+(l+1)+". "+nm+"</td><td>"+LP[l]+"</td>";
+  Object.keys(LV).forEach(k=>{const x=Q.map((q,i)=>i+1).filter(i=>Q[i-1].l===l&&Q[i-1].lv===k);t+=x.length;h+="<td>"+(x.join("، ")||"–")+"</td>"});
+  h+="<td>"+t+"</td><td>"+Math.round(t/N*100)+"%</td></tr>"});
+ h+="<tr><th colspan=2>المجموع</th>"+Object.keys(LV).map(k=>"<th>"+Q.filter(q=>q.lv===k).length+" ("+Q.filter(q=>q.lv===k).length/N*100+"%)</th>").join("")+"<th>"+N+"</th><th>100%</th></tr></table>";
+ return h}
+function paper(){
+ const nm=$("nm").value.trim(),cl=$("cl").value.trim();
+ const info="<table><tr><th>المادة</th><td>التربية الإسلامية</td><th>الصف</th><td>الحادي عشر – المسار الأكاديمي</td></tr><tr><th>الوحدة</th><td>الرابعة: «لِتَسْكُنُوا إِلَيْهَا»</td><th>الفصل</th><td>الأول – 2026</td></tr><tr><th>الزمن</th><td>30 دقيقة</td><th>عدد الأسئلة / العلامة</th><td>20 سؤالًا / 20 علامة</td></tr></table>";
+ let h='<div class="sec-student"><div class="pg cover"><div>المملكة الأردنية الهاشمية</div><div>اختبار تدريبي على نمط اختبارات وزارة التربية والتعليم</div><div style="font-size:19pt;font-weight:bold;margin:5mm 0"><b>إعداد المعلم:</b> الأستاذ عليان سريوي</div><h1>اختبار تحصيلي في التربية الإسلامية</h1><h2>الوحدة الرابعة: «لِتَسْكُنُوا إِلَيْهَا»</h2><div style="margin:8mm 0">'+info+'</div><div style="text-align:right;line-height:2.4">اسم الطالب: <span class="ln">'+(nm||"")+'</span> &nbsp; الشعبة: <span class="ln" style="min-width:25mm">'+(cl||"")+'</span><br>التاريخ: <span class="ln"></span> &nbsp; العلامة: <span class="ln" style="min-width:20mm"></span> / 20</div><div style="text-align:right;margin-top:6mm"><b>تعليمات الاختبار:</b><ol style="margin:2mm 0"><li>اقرأ كل سؤال بتمعّن قبل الإجابة.</li><li>لكل سؤال أربعة بدائل، واحد منها فقط صحيح، وعلامته واحدة.</li><li>انقل إجاباتك إلى ورقة الإجابة بتظليل الدائرة المناسبة بقلم حبر أو رصاص داكن.</li><li>لا تشطب ولا تظلل أكثر من دائرة للسؤال الواحد.</li><li>الزمن المخصص: 30 دقيقة.</li></ol></div></div>';
+ h+='<div class="pg"><h2 style="text-align:center">الأسئلة</h2>';
+ Q.forEach((q,i)=>{h+='<div class="q"><b>'+(i+1)+'.</b> '+q.q+'<div class="po">'+q.o.map((t,j)=>"<div>"+AR[j]+") "+t+"</div>").join("")+"</div></div>"});
+ h+='</div><div class="pg nb"><h2 style="text-align:center">ورقة الإجابة</h2><div style="text-align:center;margin-bottom:6mm">الاسم: <span class="ln">'+(nm||"")+'</span> &nbsp; الشعبة: <span class="ln" style="min-width:25mm">'+(cl||"")+'</span></div><div class="sheet">';
+ for(let i=0;i<N;i++)h+="<div><b>"+String(i+1).padStart(2,"0")+".</b> &nbsp; "+AR.map(a=>"◯ "+a).join(" &nbsp; ")+"</div>";
+ h+='</div></div></div><div class="sec-key"><div class="pg"><h2 style="text-align:center">مفتاح الإجابة النموذجي (للمعلم فقط)</h2><p style="text-align:center;margin:0 0 3mm"><b>الإجابات بالترتيب:</b> '+Q.map((q,i)=>(i+1)+"-"+AR[q.a]).join(" ، ")+'</p><table><tr><th>السؤال</th><th>الإجابة</th><th>الدرس</th><th>المستوى</th><th>الصفحة</th></tr>'+Q.map((q,i)=>"<tr><td>"+(i+1)+"</td><td><b>"+AR[q.a]+"</b></td><td class='r'>"+L[q.l]+"</td><td>"+LV[q.lv]+"</td><td>"+q.p+"</td></tr>").join("")+'</table></div><div class="pg"><h2 style="text-align:center">جدول المواصفات</h2>'+spec()+'<p style="font-size:.85em">أرقام الأسئلة موزعة على الدروس ومستويات التفكير.</p></div><div class="pg nb"><h2 style="text-align:center">تفسير الإجابات</h2>'+Q.map((q,i)=>'<div class="q"><b>'+(i+1)+".</b> الإجابة ("+AR[q.a]+") — "+q.e+" [ص"+q.p+"]</div>").join("")+"</div></div>";
+ $("pp").innerHTML=h;
+}
+$("go").onclick=start;
+$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);$("fin").onclick=()=>finish(false);
+$("rr").onclick=()=>{show("start")};$("rpn").onclick=()=>window.print();
+
+</script>
+</body>
+</html>
